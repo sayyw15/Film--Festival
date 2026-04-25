@@ -1,0 +1,71 @@
+/* 
+ * 独立版样式文件 (style.css)
+ * 提取了「Natural Tones」主题的核心颜色、字体和玻璃质感
+ * 方便导出至 WordPress、微信公众号或普通 HTML 环境中使用
+ */
+
+ :root {
+  /* 调色板 Palette */
+  --color-bg-primary: #FDFBFA;
+  --color-text-primary: #2D2A26;
+  --color-text-secondary: #5C554E;
+  --color-text-tertiary: #8B7E74;
+  --color-accent: #A69080;
+  --color-border: #E5E1DA;
+  --color-panel: #F5F1EC;
+  
+  /* 字体 Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", ui-serif, Georgia, serif;
+}
+
+/* 如果在非 Tailwind 环境，基础排版重置 */
+body.vanilla-export {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* 玻璃质感面板 Glass Panel */
+.glass-panel {
+  background: white;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 40px;
+  padding: 2rem;
+}
+
+/* 电影海报混色效果 (Vanilla 版) */
+.film-poster-container {
+  background-color: var(--color-panel);
+  overflow: hidden;
+  border-radius: 40px;
+  position: relative;
+}
+
+.film-poster-image {
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  transition: all 1s ease;
+}
+
+.film-poster-container:hover .film-poster-image {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* 独立滚动动画类：供 script.js 调用的 CSS */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+              transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  will-change: opacity, transform;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
